@@ -1,30 +1,26 @@
-import samosa from '../../../../../assets/sprites/jhalwa-samosa.png';
+import { useState } from 'react';
 import maggi from '../../../../../assets/sprites/maggi-bowl.png';
-import canteen from '../../../../../assets/sprites/night-canteen.png';
 import CampusBanner from '../../components/CampusBanner';
-import RetroCard from '../../components/RetroCard';
+import { MOCK_PLACES, type Place } from '../../lib/mockPlaces';
+import PlaceCard from './PlaceCard';
+import PlaceDetailSheet from './PlaceDetailSheet';
 
 export default function EatsPage() {
+  const [selectedPlace, setSelectedPlace] = useState<Place | null>(null);
+
   return (
     <section>
       <CampusBanner icon={maggi} title="Campus & Jhalwa Eats">
         Grab a quick samosa between lectures or meet friends for chai after class.
       </CampusBanner>
+
       <div className="grid gap-5 sm:grid-cols-2">
-        <RetroCard as="article">
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <img className="sprite w-14" src={canteen} alt="" />
-            <span className="badge text-open-green">Open late</span>
-          </div>
-          <h3>Night Canteen</h3>
-          <p className="mt-2 text-muted">On campus, for those late-night Maggi runs.</p>
-        </RetroCard>
-        <RetroCard as="article">
-          <img className="sprite mb-4 w-14" src={samosa} alt="" />
-          <h3>Jhalwa Food Lane</h3>
-          <p className="mt-2 text-muted">Budget snacks about five minutes away on foot.</p>
-        </RetroCard>
+        {MOCK_PLACES.map((place) => (
+          <PlaceCard key={place.id} place={place} onSelect={setSelectedPlace} />
+        ))}
       </div>
+
+      <PlaceDetailSheet place={selectedPlace} onClose={() => setSelectedPlace(null)} />
     </section>
   );
 }
